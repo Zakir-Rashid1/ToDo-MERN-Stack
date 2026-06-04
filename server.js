@@ -6,7 +6,7 @@ import testRouter from "./routes/testRouter.js";
 import userRouter from "./routes/userRouter.js";
 import todoRouter from "./routes/todoRoutes.js";
 
-import connectDB from "./congfig/db.js";
+import connectDB from "./config/db.js";
 
 //config dotenv
 dotenv.config();
@@ -28,7 +28,7 @@ app.use("/api/v1/todo", todoRouter);
 app.use("/api/v1/test", testRouter);
 
 
-const PORT = process.env.PORT;
-app.listen(PORT, (req, res) => {
-  console.log(`Server listing on port ${PORT}`);
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
 });

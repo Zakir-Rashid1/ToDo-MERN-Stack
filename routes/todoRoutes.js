@@ -13,10 +13,10 @@ const router = express.Router();
 router.post("/create", authMiddleware, createTodoController);
 
 //Get todo
-router.post("/getAll/:userId", authMiddleware, getTodoController);
+router.get("/getAll/:userId", authMiddleware, getTodoController);
 
 // Delete todo
-router.post("/delete/:id", authMiddleware, deleteTodoController);
+router.delete("/delete/:id", authMiddleware, deleteTodoController);
 
 //Update todo
 router.patch("/update/:id", authMiddleware, updateTodoController);

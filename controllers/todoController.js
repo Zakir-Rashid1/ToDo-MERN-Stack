@@ -108,7 +108,7 @@ const updateTodoController = async (req, res) => {
     const { id } = req.params;
 
     if (!id) {
-      return res.statu(404).send({
+      return res.status(404).send({
         success: false,
         message: "Please provide todo id",
       });
